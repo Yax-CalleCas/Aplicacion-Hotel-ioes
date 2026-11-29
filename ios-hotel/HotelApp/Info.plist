@@ -33,13 +33,13 @@
 	     Produccion: backend desplegado en Render con HTTPS.
 	     Local (sin internet): cambiar a http://192.168.165.244:8082/api -->
 	<key>API_BASE_URL</key>
-	<string>https://hotel-pms-api-1som.onrender.com/api</string>
+	<string>https://apihotelyax.onrender.com/api</string>
 
 	<!-- Raíz de las fotos del catálogo (las sirve el frontend web).
 	     En Render no hay frontend desplegado; las imágenes del seed
 	     llegan como rutas relativas y la app usa su respaldo local. -->
 	<key>WEB_BASE_URL</key>
-	<string>https://hotel-pms-api-1som.onrender.com</string>
+	<string>https://apihotelyax.onrender.com</string>
 
 	<key>NSFaceIDUsageDescription</key>
 	<string>Face ID protege el acceso a tu cuenta.</string>
