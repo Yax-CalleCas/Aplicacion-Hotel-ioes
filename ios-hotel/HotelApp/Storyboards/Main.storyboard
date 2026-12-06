@@ -1,16 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="nav-login">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="nav-login">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
-        <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
-
-        <!-- Login -->
+        <!--Login View Controller-->
         <scene sceneID="login-scene">
             <objects>
                 <viewController storyboardIdentifier="login" id="login-vc" customClass="LoginViewController" customModule="Hotel" customModuleProvider="target" sceneMemberID="viewController">
@@ -19,77 +17,92 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" keyboardDismissMode="interactive" translatesAutoresizingMaskIntoConstraints="NO" id="login-scroll">
-                                <rect key="frame" x="0.0" y="59" width="393" height="759"/>
+                                <rect key="frame" x="0.0" y="103" width="393" height="715"/>
                                 <subviews>
                                     <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="14" translatesAutoresizingMaskIntoConstraints="NO" id="login-stack">
-                                        <rect key="frame" x="24" y="28" width="345" height="560"/>
+                                        <rect key="frame" x="24" y="28" width="345" height="445.66666666666669"/>
                                         <subviews>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="HOTEL PMS" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="login-marca">
+                                                <rect key="frame" x="0.0" y="0.0" width="345" height="15.666666666666666"/>
                                                 <fontDescription key="fontDescription" type="system" weight="heavy" pointSize="13"/>
                                                 <color key="textColor" systemColor="secondaryLabelColor"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Bienvenido de nuevo" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="login-titulo">
-                                                <fontDescription key="fontDescription" type="system" weight="bold" pointSize="30"/>
+                                                <rect key="frame" x="0.0" y="29.666666666666657" width="345" height="36"/>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="30"/>
                                                 <nil key="textColor"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="INICIA SESIÓN PARA CONTINUAR" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="login-subtitulo">
+                                                <rect key="frame" x="0.0" y="79.666666666666657" width="345" height="12"/>
                                                 <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="10"/>
                                                 <color key="textColor" systemColor="secondaryLabelColor"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="login-espacio">
-                                                <rect key="frame" x="0.0" y="0.0" width="345" height="8"/>
+                                                <rect key="frame" x="0.0" y="105.66666666666666" width="345" height="8"/>
                                                 <constraints>
                                                     <constraint firstAttribute="height" constant="8" id="login-espacio-h"/>
                                                 </constraints>
                                             </view>
-                                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="none" placeholder="Correo o usuario" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="login-correo">
-                                                <rect key="frame" x="0.0" y="0.0" width="345" height="56"/>
+                                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Correo o usuario" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="login-correo">
+                                                <rect key="frame" x="0.0" y="127.66666666666669" width="345" height="56"/>
                                                 <constraints>
                                                     <constraint firstAttribute="height" constant="56" id="login-correo-h"/>
                                                 </constraints>
                                                 <fontDescription key="fontDescription" type="system" pointSize="15"/>
-                                                <textInputTraits key="textInputTraits" autocapitalizationType="none" autocorrectionType="no" keyboardType="emailAddress" textContentType="username" returnKeyType="next"/>
+                                                <textInputTraits key="textInputTraits" autocorrectionType="no" keyboardType="emailAddress" returnKeyType="next" textContentType="username"/>
                                             </textField>
-                                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="none" placeholder="Contraseña" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="login-password">
-                                                <rect key="frame" x="0.0" y="0.0" width="345" height="56"/>
+                                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Contraseña" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="login-password">
+                                                <rect key="frame" x="0.0" y="197.66666666666669" width="345" height="56"/>
                                                 <constraints>
                                                     <constraint firstAttribute="height" constant="56" id="login-password-h"/>
                                                 </constraints>
                                                 <fontDescription key="fontDescription" type="system" pointSize="15"/>
-                                                <textInputTraits key="textInputTraits" autocapitalizationType="none" autocorrectionType="no" secureTextEntry="YES" textContentType="password" returnKeyType="go"/>
+                                                <textInputTraits key="textInputTraits" autocorrectionType="no" returnKeyType="go" secureTextEntry="YES" textContentType="password"/>
                                             </textField>
                                             <stackView opaque="NO" contentMode="scaleToFill" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="login-recordar-fila">
-                                                <rect key="frame" x="0.0" y="0.0" width="345" height="31"/>
+                                                <rect key="frame" x="0.0" y="267.66666666666669" width="345" height="31"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Recordarme" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="login-recordar-label">
+                                                        <rect key="frame" x="0.0" y="0.0" width="0.0" height="31"/>
                                                         <fontDescription key="fontDescription" type="system" pointSize="13"/>
                                                         <nil key="textColor"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
-                                                    <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="login-recordar-switch"/>
-                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="login-recordar-flex"/>
+                                                    <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="login-recordar-switch">
+                                                        <rect key="frame" x="10" y="0.0" width="2" height="31"/>
+                                                    </switch>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="login-recordar-flex">
+                                                        <rect key="frame" x="20" y="0.0" width="325" height="31"/>
+                                                    </view>
                                                 </subviews>
                                             </stackView>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="login-entrar">
-                                                <rect key="frame" x="0.0" y="0.0" width="345" height="58"/>
+                                                <rect key="frame" x="0.0" y="312.66666666666669" width="345" height="58"/>
                                                 <constraints>
                                                     <constraint firstAttribute="height" constant="58" id="login-entrar-h"/>
                                                 </constraints>
-                                                <state key="normal" title="Iniciar sesión"/>
                                                 <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                                <state key="normal" title="Iniciar sesión"/>
+                                                <connections>
+                                                    <action selector="entrar:" destination="login-vc" eventType="touchUpInside" id="login-a-entrar"/>
+                                                </connections>
                                             </button>
-                                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="login-actividad"/>
-                                            <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Error" textAlignment="left" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="login-error">
+                                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="login-actividad">
+                                                <rect key="frame" x="0.0" y="384.66666666666663" width="345" height="20"/>
+                                            </activityIndicatorView>
+                                            <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Error" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="login-error">
+                                                <rect key="frame" x="0.0" y="411.66666666666663" width="345" height="0.0"/>
                                                 <fontDescription key="fontDescription" type="system" pointSize="12"/>
                                                 <nil key="textColor"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="login-crear">
-                                                <state key="normal" title="Crear cuenta"/>
+                                                <rect key="frame" x="0.0" y="418.66666666666663" width="345" height="27"/>
                                                 <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                                <state key="normal" title="Crear cuenta"/>
                                                 <connections>
                                                     <action selector="crearCuenta:" destination="login-vc" eventType="touchUpInside" id="login-a-crear"/>
                                                 </connections>
@@ -127,15 +140,13 @@
                         <outlet property="subtituloLabel" destination="login-subtitulo" id="login-o-sub"/>
                         <outlet property="tituloLabel" destination="login-titulo" id="login-o-tit"/>
                         <segue destination="registro-vc" kind="show" identifier="IrARegistro" id="segue-registro"/>
-                        <segue destination="tabbar-vc" kind="presentation" identifier="IrAlPanel" modalPresentationStyle="fullScreen" id="segue-panel"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="login-fr" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="140" y="-560"/>
         </scene>
-
-        <!-- Navegacion del login -->
+        <!--Navigation Controller-->
         <scene sceneID="nav-login-scene">
             <objects>
                 <navigationController id="nav-login" sceneMemberID="viewController">
@@ -151,8 +162,7 @@
             </objects>
             <point key="canvasLocation" x="-560" y="-560"/>
         </scene>
-
-        <!-- Registro -->
+        <!--Registro View Controller-->
         <scene sceneID="registro-scene">
             <objects>
                 <viewController storyboardIdentifier="registro" id="registro-vc" customClass="RegistroViewController" customModule="Hotel" customModuleProvider="target" sceneMemberID="viewController">
@@ -168,8 +178,7 @@
             </objects>
             <point key="canvasLocation" x="140" y="180"/>
         </scene>
-
-        <!-- Contenedor principal (pestanas) -->
+        <!--Panel Principal Controller-->
         <scene sceneID="tabbar-scene">
             <objects>
                 <tabBarController storyboardIdentifier="tabbar-vc" id="tabbar-vc" customClass="PanelPrincipalController" customModule="Hotel" customModuleProvider="target" sceneMemberID="viewController">
@@ -187,14 +196,13 @@
             </objects>
             <point key="canvasLocation" x="-560" y="180"/>
         </scene>
-
-        <!-- Navegacion: Panel -->
+        <!--Panel-->
         <scene sceneID="nav-panel-scene">
             <objects>
                 <navigationController id="nav-panel" sceneMemberID="viewController">
                     <tabBarItem key="tabBarItem" title="Panel" image="square.grid.2x2.fill" id="tab-panel"/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="nav-panel-bar">
-                        <rect key="frame" x="0.0" y="59" width="393" height="44"/>
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="44"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
                     <connections>
@@ -205,14 +213,13 @@
             </objects>
             <point key="canvasLocation" x="180" y="-40"/>
         </scene>
-
-        <!-- Navegacion: Reservas -->
+        <!--Reservas-->
         <scene sceneID="nav-reservas-scene">
             <objects>
                 <navigationController id="nav-reservas" sceneMemberID="viewController">
                     <tabBarItem key="tabBarItem" title="Reservas" image="calendar" id="tab-reservas"/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="nav-reservas-bar">
-                        <rect key="frame" x="0.0" y="59" width="393" height="44"/>
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="44"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
                     <connections>
@@ -223,14 +230,13 @@
             </objects>
             <point key="canvasLocation" x="180" y="520"/>
         </scene>
-
-        <!-- Navegacion: Perfil -->
+        <!--Perfil-->
         <scene sceneID="nav-perfil-scene">
             <objects>
                 <navigationController id="nav-perfil" sceneMemberID="viewController">
                     <tabBarItem key="tabBarItem" title="Perfil" image="person.crop.circle" id="tab-perfil"/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="nav-perfil-bar">
-                        <rect key="frame" x="0.0" y="59" width="393" height="44"/>
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="44"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
                     <connections>
@@ -241,11 +247,10 @@
             </objects>
             <point key="canvasLocation" x="180" y="1080"/>
         </scene>
-
-        <!-- Escenas de modulo: cada una es una pantalla (storyboardIdentifier = Modulo) -->
+        <!--Modulo View Controller-->
         <scene sceneID="modulo-panel-scene">
             <objects>
-                <viewController storyboardIdentifier="panel" id="modulo-panel" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" restorationIdentifier="panel" sceneMemberID="viewController">
+                <viewController restorationIdentifier="panel" storyboardIdentifier="panel" id="modulo-panel" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="modulo-panel-view">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -257,9 +262,10 @@
             </objects>
             <point key="canvasLocation" x="950" y="-40"/>
         </scene>
+        <!--Modulo View Controller-->
         <scene sceneID="modulo-buscar-scene">
             <objects>
-                <viewController storyboardIdentifier="buscar" id="modulo-buscar" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" restorationIdentifier="buscar" sceneMemberID="viewController">
+                <viewController restorationIdentifier="buscar" storyboardIdentifier="buscar" id="modulo-buscar" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="modulo-buscar-view">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -271,9 +277,10 @@
             </objects>
             <point key="canvasLocation" x="950" y="180"/>
         </scene>
+        <!--Modulo View Controller-->
         <scene sceneID="modulo-misReservas-scene">
             <objects>
-                <viewController storyboardIdentifier="misReservas" id="modulo-misReservas" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" restorationIdentifier="misReservas" sceneMemberID="viewController">
+                <viewController restorationIdentifier="misReservas" storyboardIdentifier="misReservas" id="modulo-misReservas" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="modulo-misReservas-view">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -285,9 +292,10 @@
             </objects>
             <point key="canvasLocation" x="950" y="520"/>
         </scene>
+        <!--Modulo View Controller-->
         <scene sceneID="modulo-perfil-scene">
             <objects>
-                <viewController storyboardIdentifier="perfil" id="modulo-perfil" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" restorationIdentifier="perfil" sceneMemberID="viewController">
+                <viewController restorationIdentifier="perfil" storyboardIdentifier="perfil" id="modulo-perfil" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="modulo-perfil-view">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -299,9 +307,10 @@
             </objects>
             <point key="canvasLocation" x="950" y="1080"/>
         </scene>
+        <!--Modulo View Controller-->
         <scene sceneID="modulo-habitaciones-scene">
             <objects>
-                <viewController storyboardIdentifier="habitaciones" id="modulo-habitaciones" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" restorationIdentifier="habitaciones" sceneMemberID="viewController">
+                <viewController restorationIdentifier="habitaciones" storyboardIdentifier="habitaciones" id="modulo-habitaciones" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="modulo-habitaciones-view">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -313,9 +322,10 @@
             </objects>
             <point key="canvasLocation" x="950" y="1410"/>
         </scene>
+        <!--Modulo View Controller-->
         <scene sceneID="modulo-tareas-scene">
             <objects>
-                <viewController storyboardIdentifier="tareas" id="modulo-tareas" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" restorationIdentifier="tareas" sceneMemberID="viewController">
+                <viewController restorationIdentifier="tareas" storyboardIdentifier="tareas" id="modulo-tareas" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="modulo-tareas-view">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -327,9 +337,10 @@
             </objects>
             <point key="canvasLocation" x="950" y="1740"/>
         </scene>
+        <!--Modulo View Controller-->
         <scene sceneID="modulo-servicioHabitacion-scene">
             <objects>
-                <viewController storyboardIdentifier="servicioHabitacion" id="modulo-servicioHabitacion" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" restorationIdentifier="servicioHabitacion" sceneMemberID="viewController">
+                <viewController restorationIdentifier="servicioHabitacion" storyboardIdentifier="servicioHabitacion" id="modulo-servicioHabitacion" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="modulo-servicioHabitacion-view">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -341,9 +352,10 @@
             </objects>
             <point key="canvasLocation" x="1700" y="180"/>
         </scene>
+        <!--Modulo View Controller-->
         <scene sceneID="modulo-misSolicitudes-scene">
             <objects>
-                <viewController storyboardIdentifier="misSolicitudes" id="modulo-misSolicitudes" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" restorationIdentifier="misSolicitudes" sceneMemberID="viewController">
+                <viewController restorationIdentifier="misSolicitudes" storyboardIdentifier="misSolicitudes" id="modulo-misSolicitudes" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="modulo-misSolicitudes-view">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -355,9 +367,10 @@
             </objects>
             <point key="canvasLocation" x="1700" y="520"/>
         </scene>
+        <!--Modulo View Controller-->
         <scene sceneID="modulo-reportes-scene">
             <objects>
-                <viewController storyboardIdentifier="reportes" id="modulo-reportes" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" restorationIdentifier="reportes" sceneMemberID="viewController">
+                <viewController restorationIdentifier="reportes" storyboardIdentifier="reportes" id="modulo-reportes" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="modulo-reportes-view">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -369,9 +382,10 @@
             </objects>
             <point key="canvasLocation" x="1700" y="860"/>
         </scene>
+        <!--Modulo View Controller-->
         <scene sceneID="modulo-pagos-scene">
             <objects>
-                <viewController storyboardIdentifier="pagos" id="modulo-pagos" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" restorationIdentifier="pagos" sceneMemberID="viewController">
+                <viewController restorationIdentifier="pagos" storyboardIdentifier="pagos" id="modulo-pagos" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="modulo-pagos-view">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -383,9 +397,10 @@
             </objects>
             <point key="canvasLocation" x="1700" y="1200"/>
         </scene>
+        <!--Modulo View Controller-->
         <scene sceneID="modulo-checkInQR-scene">
             <objects>
-                <viewController storyboardIdentifier="checkInQR" id="modulo-checkInQR" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" restorationIdentifier="checkInQR" sceneMemberID="viewController">
+                <viewController restorationIdentifier="checkInQR" storyboardIdentifier="checkInQR" id="modulo-checkInQR" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="modulo-checkInQR-view">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -397,9 +412,10 @@
             </objects>
             <point key="canvasLocation" x="1700" y="1540"/>
         </scene>
+        <!--Modulo View Controller-->
         <scene sceneID="modulo-solicitudes-scene">
             <objects>
-                <viewController storyboardIdentifier="solicitudes" id="modulo-solicitudes" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" restorationIdentifier="solicitudes" sceneMemberID="viewController">
+                <viewController restorationIdentifier="solicitudes" storyboardIdentifier="solicitudes" id="modulo-solicitudes" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="modulo-solicitudes-view">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -411,9 +427,10 @@
             </objects>
             <point key="canvasLocation" x="2400" y="180"/>
         </scene>
+        <!--Modulo View Controller-->
         <scene sceneID="modulo-notificaciones-scene">
             <objects>
-                <viewController storyboardIdentifier="notificaciones" id="modulo-notificaciones" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" restorationIdentifier="notificaciones" sceneMemberID="viewController">
+                <viewController restorationIdentifier="notificaciones" storyboardIdentifier="notificaciones" id="modulo-notificaciones" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="modulo-notificaciones-view">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -425,9 +442,10 @@
             </objects>
             <point key="canvasLocation" x="2400" y="520"/>
         </scene>
+        <!--Modulo View Controller-->
         <scene sceneID="modulo-sedes-scene">
             <objects>
-                <viewController storyboardIdentifier="sedes" id="modulo-sedes" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" restorationIdentifier="sedes" sceneMemberID="viewController">
+                <viewController restorationIdentifier="sedes" storyboardIdentifier="sedes" id="modulo-sedes" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="modulo-sedes-view">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -439,9 +457,10 @@
             </objects>
             <point key="canvasLocation" x="2400" y="860"/>
         </scene>
+        <!--Modulo View Controller-->
         <scene sceneID="modulo-usuarios-scene">
             <objects>
-                <viewController storyboardIdentifier="usuarios" id="modulo-usuarios" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" restorationIdentifier="usuarios" sceneMemberID="viewController">
+                <viewController restorationIdentifier="usuarios" storyboardIdentifier="usuarios" id="modulo-usuarios" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="modulo-usuarios-view">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -453,12 +472,11 @@
             </objects>
             <point key="canvasLocation" x="2400" y="1200"/>
         </scene>
-
     </scenes>
     <resources>
-        <image name="calendar" catalog="system" width="128" height="123"/>
-        <image name="person.crop.circle" catalog="system" width="128" height="123"/>
-        <image name="square.grid.2x2.fill" catalog="system" width="128" height="111"/>
+        <image name="calendar" width="128" height="128"/>
+        <image name="person.crop.circle" width="128" height="128"/>
+        <image name="square.grid.2x2.fill" width="128" height="128"/>
         <systemColor name="secondaryLabelColor">
             <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>

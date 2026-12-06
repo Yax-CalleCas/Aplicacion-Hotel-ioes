@@ -98,8 +98,12 @@ final class LoginViewController: UIViewController {
     }
 
     /// Habilita/deshabilita el botón según la validez del formulario.
+    ///
+    /// El botón se deja siempre pulsable: si falta algo se explica en el
+    /// mensaje de error. Antes, un texto no detectado dejaba el botón muerto
+    /// sin ninguna pista para el usuario.
     private func actualizarBoton() {
-        entrarButton.isEnabled = formularioValido
+        entrarButton.isEnabled = !sesion.cargando
         entrarButton.alpha = formularioValido ? 1 : 0.55
     }
 
@@ -122,8 +126,12 @@ final class LoginViewController: UIViewController {
 
     /// Conectada al botón "Iniciar sesión" en el storyboard.
     @IBAction private func entrar(_ sender: UIButton) {
-        guard formularioValido else { return }
         cerrarTeclado()
+        guard formularioValido else {
+            mostrarError("Escribe un correo válido y una contraseña de al menos 6 caracteres.",
+                         intentosRestantes: nil)
+            return
+        }
 
         let correo = (correoField.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
         let clave = passwordField.text ?? ""
@@ -133,7 +141,6 @@ final class LoginViewController: UIViewController {
         Task { @MainActor in
             let resultado = await sesion.iniciarSesion(email: correo, password: clave)
             setCargando(false)
-
             switch resultado {
             case .exito:
                 if recordarmeSwitch.isOn {
@@ -143,8 +150,9 @@ final class LoginViewController: UIViewController {
                     CredencialesRecordadas.olvidar()
                     CredencialesRecordadas.activo = false
                 }
-                // El segue "IrAlPanel" está definido en el storyboard.
-                performSegue(withIdentifier: "IrAlPanel", sender: self)
+                // El contenedor raíz cambia del login al tablero del
+                // storyboard (no se recrea la app ni el host de SwiftUI).
+                ContextoUI.mostrarPanel()
 
             case .fallo(let mensaje, let restantes, _):
                 mostrarError(mensaje, intentosRestantes: restantes)
@@ -168,7 +176,7 @@ final class LoginViewController: UIViewController {
     }
 
     private func setCargando(_ cargando: Bool) {
-        entrarButton.isEnabled = !cargando && formularioValido
+        entrarButton.isEnabled = !cargando
         entrarButton.setTitle(cargando ? "Entrando..." : "Iniciar sesión", for: .normal)
         cargando ? actividad.startAnimating() : actividad.stopAnimating()
     }

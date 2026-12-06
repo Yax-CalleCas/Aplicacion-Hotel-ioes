@@ -99,13 +99,20 @@ enum ContextoUI {
 
     // MARK: - Raíz
 
+    /// Contenedor raíz estable.
+    ///
+    /// Nunca se reemplaza: el host de SwiftUI es suyo. Dentro cambia el login
+    /// o el panel. Reemplazar el `rootViewController` de la ventana destruía
+    /// el host de SwiftUI (de ahí el cuelgue).
+    static weak var raizActual: ContenedorSesion?
+
     /// Controlador inicial de la app.
     ///
     /// Muestra el login y salta al panel si ya había una sesión válida.
     static func inicio() -> UIViewController {
         let raiz = ContenedorSesion(nibName: nil, bundle: nil)
-        let login = storyboard.instantiateInitialViewController() ?? UIViewController()
-        raiz.agregar(login)
+        raizActual = raiz
+        raiz.agregar(login())
 
         // Un 401 o un logout manual vuelven al login.
         observadorSesion = NotificationCenter.default.addObserver(
@@ -115,37 +122,39 @@ enum ContextoUI {
                 Task { @MainActor in mostrarLogin() }
             }
 
+        // Solo pruebas de interfaz: fuerza el arranque en el login.
+        if UserDefaults.standard.bool(forKey: "UITestResetSesion") {
+            Task { @MainActor in
+                await sesion.cerrarSesionLocal()
+            }
+            return raiz
+        }
+
         // Sesión ya restaurada (token válido en Keychain): se salta el login.
         Task { @MainActor in
             if sesion.estado == .desconocido {
                 await sesion.restaurarSesion()
             }
             if sesion.estado != .sinSesion {
-                mostrarPanelSobre(login)
+                mostrarPanel()
             }
         }
         return raiz
     }
 
-    /// Vuelve al punto de entrada (login) disolviendo la pantalla actual.
-    static func mostrarLogin() {
-        guard let ventana = ventanaClave() else { return }
-        let anterior = ventana.rootViewController
-        let nueva = inicio()
-        ventana.rootViewController = nueva
-        UIView.transition(with: ventana, duration: 0.28,
-                          options: .transitionCrossDissolve, animations: nil) { _ in
-            // Libera la jerarquía anterior una vez terminada la transición.
-            _ = anterior
-        }
+    private static func login() -> UIViewController {
+        storyboard.instantiateInitialViewController() ?? UIViewController()
     }
 
-    /// Presenta el tablero (storyboard) sobre el login ya restaurado.
-    static func mostrarPanelSobre(_ login: UIViewController) {
-        guard let panel = storyboard.instantiateViewController(withIdentifier: "tabbar-vc")
-            as? PanelPrincipalController else { return }
-        panel.modalPresentationStyle = .fullScreen
-        login.present(panel, animated: false)
+    /// Sustituye el contenido de la raíz por el login.
+    static func mostrarLogin() {
+        raizActual?.mostrarSolo(login())
+    }
+
+    /// Sustituye el contenido de la raíz por el tablero del storyboard.
+    static func mostrarPanel() {
+        raizActual?.mostrarSolo(
+            storyboard.instantiateViewController(withIdentifier: "tabbar-vc"))
     }
 
     private static func ventanaClave() -> UIWindow? {
@@ -275,7 +284,12 @@ final class ModuloViewController: UIViewController {
 }
 
 /// Contenedor raíz: permite cambiar de login a panel sin recrear la app.
+///
+/// Es el `UIViewController` que hospeda el storyboard. Se mantiene aunque la
+/// sesión cambie de estado: solo se sustituye su hijo.
 final class ContenedorSesion: UIViewController {
+
+    private weak var actual: UIViewController?
 
     func agregar(_ hijo: UIViewController) {
         addChild(hijo)
@@ -283,5 +297,22 @@ final class ContenedorSesion: UIViewController {
         hijo.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         view.addSubview(hijo.view)
         hijo.didMove(toParent: self)
+        actual = hijo
+    }
+
+    /// Deja un único hijo visible (login o panel) con una transición breve.
+    func mostrarSolo(_ nuevo: UIViewController) {
+        guard isViewLoaded, nuevo !== actual else { return }
+
+        let anterior = actual
+        agregar(nuevo)
+
+        UIView.transition(with: view, duration: 0.28,
+                          options: [.transitionCrossDissolve],
+                          animations: nil) { _ in
+            anterior?.willMove(toParent: nil)
+            anterior?.view.removeFromSuperview()
+            anterior?.removeFromParent()
+        }
     }
 }

@@ -22,6 +22,10 @@ struct HotelAppMain: App {
            Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist") != nil {
             FirebaseApp.configure()
         }
+
+        // Solo pruebas de interfaz: `-UITestResetSesion` borra el token del
+        // Keychain y la cache local para que el arranque muestre el login.
+        // Sin el argumento no cambia nada en ejecución normal (ver `inicio()`).
         Task { await NotificacionService.solicitarPermiso() }
     }
 
