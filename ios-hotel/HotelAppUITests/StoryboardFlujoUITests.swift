@@ -31,11 +31,13 @@ final class StoryboardFlujoUITests: XCTestCase {
         app.tap() // dispara el monitor de permisos
 
         correo.tap()
+        limpiar(correo)
         correo.typeText("recepcion@hotel.com")
 
         let clave = app.secureTextFields["campoPassword"]
         XCTAssertTrue(clave.waitForExistence(timeout: 5))
         clave.tap()
+        limpiar(clave)
         clave.typeText("Hotel2026")
 
         let entrar = app.buttons["botonEntrar"]
@@ -59,19 +61,25 @@ final class StoryboardFlujoUITests: XCTestCase {
 
         // Logout desde Perfil vuelve al login.
         app.tabBars.buttons["Perfil"].tap()
-        let salir = app.buttons.matching(identifier: "Cerrar sesión").firstMatch
-        if salir.waitForExistence(timeout: 20) {
-            salir.tap()
-            // El segundo "Cerrar sesión" vive en el diálogo de confirmación.
-            let confirmar = app.sheets.buttons["Cerrar sesión"]
-            if confirmar.waitForExistence(timeout: 5) {
-                confirmar.tap()
-            } else {
-                app.buttons.matching(identifier: "Cerrar sesión").lastMatch.tap()
-            }
-            XCTAssertTrue(correo.waitForExistence(timeout: 30),
-                          "El logout no volvió al login")
+        let salir = app.buttons["botonCerrarSesion"]
+        XCTAssertTrue(salir.waitForExistence(timeout: 20),
+                      "No apareció el botón Cerrar sesión del Perfil")
+        salir.tap()
+
+        // El diálogo de confirmación repite la etiqueta "Cerrar sesión":
+        // se busca dentro del sheet/alerta para no chocar con el botón.
+        let confirmar = app.sheets.buttons["Cerrar sesión"]
+        if confirmar.waitForExistence(timeout: 5) {
+            confirmar.tap()
+        } else {
+            let confirmarAlerta = app.alerts.buttons["Cerrar sesión"]
+            XCTAssertTrue(confirmarAlerta.waitForExistence(timeout: 5),
+                          "No apareció la confirmación de logout")
+            confirmarAlerta.tap()
         }
+
+        XCTAssertTrue(correo.waitForExistence(timeout: 30),
+                      "El logout no volvió al login")
     }
 
     private func adjuntar(_ app: XCUIApplication, nombre: String) {
@@ -79,5 +87,12 @@ final class StoryboardFlujoUITests: XCTestCase {
         captura.name = nombre
         captura.lifetime = .keepAlways
         add(captura)
+    }
+
+    /// El campo puede venir precargado con la última cuenta recordada.
+    private func limpiar(_ campo: XCUIElement) {
+        guard let valor = campo.value as? String, !valor.isEmpty else { return }
+        campo.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue,
+                              count: valor.count))
     }
 }

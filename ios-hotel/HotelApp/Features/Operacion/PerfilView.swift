@@ -260,6 +260,9 @@ struct PerfilView: View {
         .buttonStyle(EstiloPresionable())
         .padding(.top, 4)
         .accessibilityLabel("Cerrar sesión")
+        // Identificador único: el diálogo de confirmación usa la misma
+        // etiqueta y, sin esto, la prueba de interfaz encuentra dos botones.
+        .accessibilityIdentifier("botonCerrarSesion")
     }
 
     private func seccion<Contenido: View>(

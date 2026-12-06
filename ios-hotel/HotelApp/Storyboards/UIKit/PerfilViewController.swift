@@ -72,10 +72,10 @@ final class PerfilViewController: UIViewController {
         alerta.addAction(UIAlertAction(title: "Cerrar sesión", style: .destructive) { [weak self] _ in
             guard let self else { return }
             Task { @MainActor in
+                // `cerrarSesion()` publica `sesionTerminada`; `ContextoUI`
+                // escucha y cambia el hijo de la raíz al login. No se toca
+                // `window.rootViewController` (rompe el host de SwiftUI).
                 await self.sesion.cerrarSesion()
-                // El login vive fuera del tab controller: se reinicia la raíz.
-                self.view.window?.rootViewController =
-                    ContextoUI.storyboard.instantiateInitialViewController()
             }
         })
         alerta.addAction(UIAlertAction(title: "Cancelar", style: .cancel))
