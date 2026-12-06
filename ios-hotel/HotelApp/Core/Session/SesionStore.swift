@@ -196,6 +196,8 @@ final class SesionStore {
         PersistenciaController.shared.limpiarTodo()
         NotificacionService.cancelarAvisos()
         estado = .sinSesion
+        // La raíz del storyboard vuelve al login con esto.
+        NotificationCenter.default.post(name: SesionEventos.sesionTerminada, object: nil)
     }
 
     // MARK: - Reautenticación biométrica

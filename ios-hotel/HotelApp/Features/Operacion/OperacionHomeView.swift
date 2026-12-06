@@ -395,24 +395,24 @@ struct OperacionHomeView: View {
                     }
                     .buttonStyle(.plain)
 
-                    NavigationLink { CheckInQrView() } label: {
+                    EnlaceModulo(modulo: .checkInQR) {
                         atajo("Check-in QR", "qrcode.viewfinder", Tema.azulOscuro)
                     }
                     .buttonStyle(.plain)
 
-                    NavigationLink { PagosPendientesView() } label: {
+                    EnlaceModulo(modulo: .pagos) {
                         atajo("Verificar pagos", "creditcard", Tema.alerta)
                     }
                     .buttonStyle(.plain)
 
-                    NavigationLink { SolicitudesRecepcionView() } label: {
+                    EnlaceModulo(modulo: .solicitudes) {
                         atajo("Servicio hab.", "bell.badge.fill", Tema.dorado)
                     }
                     .buttonStyle(.plain)
                 }
 
                 if usuario.puedeVerReportes {
-                    NavigationLink { ReportesView() } label: {
+                    EnlaceModulo(modulo: .reportes) {
                         atajo("Reportes", "chart.bar.fill", Tema.azul)
                     }
                     .buttonStyle(.plain)
@@ -431,7 +431,7 @@ struct OperacionHomeView: View {
                     .foregroundStyle(Tema.textoSecundario)
                     .padding(.top, 6)
 
-                NavigationLink { SedesAdminView() } label: {
+                EnlaceModulo(modulo: .sedes) {
                     HStack(spacing: 14) {
                         RoundedRectangle(cornerRadius: Tema.radioPequeno,
                                          style: .continuous)

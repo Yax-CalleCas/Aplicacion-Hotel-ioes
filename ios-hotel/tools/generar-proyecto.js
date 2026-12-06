@@ -74,6 +74,10 @@ const TIPO = {
   '.jpg': 'image.jpeg',
   '.jpeg': 'image.jpeg',
   '.xcassets': 'folder.assetcatalog',
+  // Pantallas de Interface Builder. Sin el tipo correcto, Xcode abre el
+  // archivo como texto y no lo compila a Main.storyboardc.
+  '.storyboard': 'file.storyboard',
+  '.xib': 'file.xib',
 };
 
 const ID_GRUPO_RAIZ = oid('grupo:');
@@ -86,6 +90,28 @@ const ID_CONFIG_LISTA_TARGET = oid('cfglist:target');
 const ID_FUENTES = oid('fase:fuentes');
 const ID_RECURSOS = oid('fase:recursos');
 const ID_FRAMEWORKS = oid('fase:frameworks');
+
+// --- Target de pruebas de interfaz (HotelAppUITests) ---------------------
+// Sin este target el test del flujo Storyboard no se puede ejecutar con
+// `xcodebuild test` ni desde Xcode (Product > Test).
+const DIR_TESTS = path.join(RAIZ, 'HotelAppUITests');
+const archivosTests = fs.existsSync(DIR_TESTS)
+  ? listar(DIR_TESTS).filter((p) => p.endsWith('.swift'))
+  : [];
+const ID_TARGET_TESTS = oid('target:HotelAppUITests');
+const ID_PRODUCTO_TESTS = oid('producto:HotelAppUITests.xctest');
+const ID_FUENTES_TESTS = oid('fase:fuentes:uitests');
+const ID_FRAMEWORKS_TESTS = oid('fase:frameworks:uitests');
+const ID_RECURSOS_TESTS = oid('fase:recursos:uitests');
+const ID_CFGLIST_TESTS = oid('cfglist:uitests');
+const ID_DEP_TESTS = oid('dep:uitests');
+const ID_PROXY_TESTS = oid('proxy:uitests');
+const ID_GRUPO_TESTS = oid('grupo:HotelAppUITests');
+const REF_TESTS = {};
+for (const abs of archivosTests) {
+  const rel = path.relative(DIR_TESTS, abs).split(path.sep).join('/');
+  REF_TESTS[rel] = { fileref: oid('ref:tests:' + rel), buildfile: oid('build:tests:' + rel) };
+}
 
 const REF = {}; // rel -> {fileref, buildfile}
 for (const abs of archivos) {
@@ -124,12 +150,23 @@ push('');
 push('/* Begin PBXBuildFile section */');
 for (const abs of archivos) {
   const rel = path.relative(APP, abs).split(path.sep).join('/');
-  if (!rel.endsWith('.swift') && !rel.endsWith('.xcassets')) continue;
-  const fase = rel.endsWith('.swift') ? 'Sources' : 'Resources';
+  // Los .swift y .xcassets ya se copiaban; storyboards y xibs van a
+  // Resources (si no, ibtool nunca compila Main.storyboardc y la app
+  // arranca sin encontrar el storyboard).
+  const esFuente = rel.endsWith('.swift');
+  const esRecurso = rel.endsWith('.xcassets')
+    || rel.endsWith('.storyboard')
+    || rel.endsWith('.xib');
+  if (!esFuente && !esRecurso) continue;
+  const fase = esFuente ? 'Sources' : 'Resources';
   push(`\t\t${REF[rel].buildfile} /* ${path.basename(rel)} in ${fase} */ = {isa = PBXBuildFile; fileRef = ${REF[rel].fileref} /* ${path.basename(rel)} */; };`);
 }
 for (const p of PRODUCTOS) {
   push(`\t\t${oid('buildprod:' + p.producto)} /* ${p.producto} in Frameworks */ = {isa = PBXBuildFile; productRef = ${idProducto(p.producto)} /* ${p.producto} */; };`);
+}
+for (const abs of archivosTests) {
+  const rel = path.relative(DIR_TESTS, abs).split(path.sep).join('/');
+  push(`\t\t${REF_TESTS[rel].buildfile} /* ${path.basename(rel)} in Sources */ = {isa = PBXBuildFile; fileRef = ${REF_TESTS[rel].fileref} /* ${path.basename(rel)} */; };`);
 }
 push('/* End PBXBuildFile section */');
 push('');
@@ -143,6 +180,11 @@ for (const abs of archivos) {
   push(`\t\t${REF[rel].fileref} /* ${nombre} */ = {isa = PBXFileReference; lastKnownFileType = ${tipo}; path = ${nombre}; sourceTree = "<group>"; };`);
 }
 push(`\t\t${ID_APP} /* Hotel.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Hotel.app; sourceTree = BUILT_PRODUCTS_DIR; };`);
+for (const abs of archivosTests) {
+  const rel = path.relative(DIR_TESTS, abs).split(path.sep).join('/');
+  push(`\t\t${REF_TESTS[rel].fileref} /* ${path.basename(rel)} */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ${path.basename(rel)}; sourceTree = "<group>"; };`);
+}
+push(`\t\t${ID_PRODUCTO_TESTS} /* HotelAppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HotelAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };`);
 push('/* End PBXFileReference section */');
 push('');
 
@@ -154,6 +196,13 @@ push('\t\t\tfiles = (');
 for (const p of PRODUCTOS) {
   push(`\t\t\t\t${oid('buildprod:' + p.producto)} /* ${p.producto} in Frameworks */,`);
 }
+push('\t\t\t);');
+push('\t\t\trunOnlyForDeploymentPostprocessing = 0;');
+push('\t\t};');
+push(`\t\t${ID_FRAMEWORKS_TESTS} /* Frameworks */ = {`);
+push('\t\t\tisa = PBXFrameworksBuildPhase;');
+push('\t\t\tbuildActionMask = 2147483647;');
+push('\t\t\tfiles = (');
 push('\t\t\t);');
 push('\t\t\trunOnlyForDeploymentPostprocessing = 0;');
 push('\t\t};');
@@ -196,15 +245,32 @@ push(`\t\t${ID_PRODUCTOS} /* Products */ = {`);
 push('\t\t\tisa = PBXGroup;');
 push('\t\t\tchildren = (');
 push(`\t\t\t\t${ID_APP} /* Hotel.app */,`);
+push(`\t\t\t\t${ID_PRODUCTO_TESTS} /* HotelAppUITests.xctest */,`);
 push('\t\t\t);');
 push('\t\t\tname = Products;');
 push('\t\t\tsourceTree = "<group>";');
 push('\t\t};');
+// Grupo de pruebas: se declara junto a HotelApp, no dentro (los .swift del
+// target de tests no pueden ir en la fase Sources de la app).
+if (archivosTests.length > 0) {
+  push(`\t\t${ID_GRUPO_TESTS} /* HotelAppUITests */ = {`);
+  push('\t\t\tisa = PBXGroup;');
+  push('\t\t\tchildren = (');
+  for (const abs of archivosTests) {
+    const rel = path.relative(DIR_TESTS, abs).split(path.sep).join('/');
+    push(`\t\t\t\t${REF_TESTS[rel].fileref} /* ${path.basename(rel)} */,`);
+  }
+  push('\t\t\t);');
+  push('\t\t\tpath = HotelAppUITests;');
+  push('\t\t\tsourceTree = "<group>";');
+  push('\t\t};');
+}
 const ID_RAIZ = oid('raiz');
 push(`\t\t${ID_RAIZ} = {`);
 push('\t\t\tisa = PBXGroup;');
 push('\t\t\tchildren = (');
 push(`\t\t\t\t${ID_GRUPO_RAIZ} /* HotelApp */,`);
+if (archivosTests.length > 0) push(`\t\t\t\t${ID_GRUPO_TESTS} /* HotelAppUITests */,`);
 push(`\t\t\t\t${ID_PRODUCTOS} /* Products */,`);
 push('\t\t\t);');
 push('\t\t\tsourceTree = "<group>";');
@@ -234,6 +300,26 @@ push('\t\t\tproductName = Hotel;');
 push(`\t\t\tproductReference = ${ID_APP} /* Hotel.app */;`);
 push('\t\t\tproductType = "com.apple.product-type.application";');
 push('\t\t};');
+if (archivosTests.length > 0) {
+  push(`\t\t${ID_TARGET_TESTS} /* HotelAppUITests */ = {`);
+  push('\t\t\tisa = PBXNativeTarget;');
+  push(`\t\t\tbuildConfigurationList = ${ID_CFGLIST_TESTS} /* Build configuration list for PBXNativeTarget "HotelAppUITests" */;`);
+  push('\t\t\tbuildPhases = (');
+  push(`\t\t\t\t${ID_FUENTES_TESTS} /* Sources */,`);
+  push(`\t\t\t\t${ID_FRAMEWORKS_TESTS} /* Frameworks */,`);
+  push(`\t\t\t\t${ID_RECURSOS_TESTS} /* Resources */,`);
+  push('\t\t\t);');
+  push('\t\t\tbuildRules = (');
+  push('\t\t\t);');
+  push('\t\t\tdependencies = (');
+  push(`\t\t\t\t${ID_DEP_TESTS} /* PBXTargetDependency */,`);
+  push('\t\t\t);');
+  push('\t\t\tname = HotelAppUITests;');
+  push('\t\t\tproductName = HotelAppUITests;');
+  push(`\t\t\tproductReference = ${ID_PRODUCTO_TESTS} /* HotelAppUITests.xctest */;`);
+  push('\t\t\tproductType = "com.apple.product-type.bundle.ui-testing";');
+  push('\t\t};');
+}
 push('/* End PBXNativeTarget section */');
 push('');
 
@@ -268,10 +354,33 @@ push('\t\t\tprojectDirPath = "";');
 push('\t\t\tprojectRoot = "";');
 push('\t\t\ttargets = (');
 push(`\t\t\t\t${ID_TARGET} /* HotelApp */,`);
+if (archivosTests.length > 0) push(`\t\t\t\t${ID_TARGET_TESTS} /* HotelAppUITests */,`);
 push('\t\t\t);');
 push('\t\t};');
 push('/* End PBXProject section */');
 push('');
+
+// El target de tests depende de la app: se compila primero el anfitrion.
+if (archivosTests.length > 0) {
+  push('/* Begin PBXContainerItemProxy section */');
+  push(`\t\t${ID_PROXY_TESTS} /* PBXContainerItemProxy */ = {`);
+  push('\t\t\tisa = PBXContainerItemProxy;');
+  push(`\t\t\tcontainerPortal = ${ID_PROYECTO} /* Project object */;`);
+  push('\t\t\tproxyType = 1;');
+  push(`\t\t\tremoteGlobalIDString = ${ID_TARGET};`);
+  push('\t\t\tremoteInfo = HotelApp;');
+  push('\t\t};');
+  push('/* End PBXContainerItemProxy section */');
+  push('');
+  push('/* Begin PBXTargetDependency section */');
+  push(`\t\t${ID_DEP_TESTS} /* PBXTargetDependency */ = {`);
+  push('\t\t\tisa = PBXTargetDependency;');
+  push(`\t\t\ttarget = ${ID_TARGET} /* HotelApp */;`);
+  push(`\t\t\ttargetProxy = ${ID_PROXY_TESTS} /* PBXContainerItemProxy */;`);
+  push('\t\t};');
+  push('/* End PBXTargetDependency section */');
+  push('');
+}
 
 push('/* Begin PBXResourcesBuildPhase section */');
 push(`\t\t${ID_RECURSOS} /* Resources */ = {`);
@@ -280,12 +389,23 @@ push('\t\t\tbuildActionMask = 2147483647;');
 push('\t\t\tfiles = (');
 for (const abs of archivos) {
   const rel = path.relative(APP, abs).split(path.sep).join('/');
-  if (!rel.endsWith('.xcassets')) continue;
+  if (!rel.endsWith('.xcassets')
+    && !rel.endsWith('.storyboard')
+    && !rel.endsWith('.xib')) continue;
   push(`\t\t\t\t${REF[rel].buildfile} /* ${path.basename(rel)} in Resources */,`);
 }
 push('\t\t\t);');
 push('\t\t\trunOnlyForDeploymentPostprocessing = 0;');
 push('\t\t};');
+if (archivosTests.length > 0) {
+  push(`\t\t${ID_RECURSOS_TESTS} /* Resources */ = {`);
+  push('\t\t\tisa = PBXResourcesBuildPhase;');
+  push('\t\t\tbuildActionMask = 2147483647;');
+  push('\t\t\tfiles = (');
+  push('\t\t\t);');
+  push('\t\t\trunOnlyForDeploymentPostprocessing = 0;');
+  push('\t\t};');
+}
 push('/* End PBXResourcesBuildPhase section */');
 push('');
 
@@ -302,6 +422,19 @@ for (const abs of archivos) {
 push('\t\t\t);');
 push('\t\t\trunOnlyForDeploymentPostprocessing = 0;');
 push('\t\t};');
+if (archivosTests.length > 0) {
+  push(`\t\t${ID_FUENTES_TESTS} /* Sources */ = {`);
+  push('\t\t\tisa = PBXSourcesBuildPhase;');
+  push('\t\t\tbuildActionMask = 2147483647;');
+  push('\t\t\tfiles = (');
+  for (const abs of archivosTests) {
+    const rel = path.relative(DIR_TESTS, abs).split(path.sep).join('/');
+    push(`\t\t\t\t${REF_TESTS[rel].buildfile} /* ${path.basename(rel)} in Sources */,`);
+  }
+  push('\t\t\t);');
+  push('\t\t\trunOnlyForDeploymentPostprocessing = 0;');
+  push('\t\t};');
+}
 push('/* End PBXSourcesBuildPhase section */');
 push('');
 
@@ -368,6 +501,21 @@ emitirConfig(oid('cfg:proyecto:Release'), 'Release', {
 });
 emitirConfig(oid('cfg:target:Debug'), 'Debug', TARGET);
 emitirConfig(oid('cfg:target:Release'), 'Release', TARGET);
+if (archivosTests.length > 0) {
+  const TESTS = {
+    CODE_SIGN_STYLE: 'Automatic',
+    DEVELOPMENT_TEAM: 'G48CMF53GY',
+    GENERATE_INFOPLIST_FILE: 'YES',
+    IPHONEOS_DEPLOYMENT_TARGET: '17.0',
+    PRODUCT_BUNDLE_IDENTIFIER: 'pe.agrocorp.hotel.uitests',
+    PRODUCT_NAME: '"$(TARGET_NAME)"',
+    SWIFT_VERSION: '5.9',
+    TARGETED_DEVICE_FAMILY: '1',
+    TEST_TARGET_NAME: 'HotelApp',
+  };
+  emitirConfig(oid('cfg:uitests:Debug'), 'Debug', TESTS);
+  emitirConfig(oid('cfg:uitests:Release'), 'Release', TESTS);
+}
 push('/* End XCBuildConfiguration section */');
 push('');
 
@@ -390,6 +538,17 @@ push('\t\t\t);');
 push('\t\t\tdefaultConfigurationIsVisible = 0;');
 push('\t\t\tdefaultConfigurationName = Release;');
 push('\t\t};');
+if (archivosTests.length > 0) {
+  push(`\t\t${ID_CFGLIST_TESTS} /* Build configuration list for PBXNativeTarget "HotelAppUITests" */ = {`);
+  push('\t\t\tisa = XCConfigurationList;');
+  push('\t\t\tbuildConfigurations = (');
+  push(`\t\t\t\t${oid('cfg:uitests:Debug')} /* Debug */,`);
+  push(`\t\t\t\t${oid('cfg:uitests:Release')} /* Release */,`);
+  push('\t\t\t);');
+  push('\t\t\tdefaultConfigurationIsVisible = 0;');
+  push('\t\t\tdefaultConfigurationName = Release;');
+  push('\t\t};');
+}
 push('/* End XCConfigurationList section */');
 push('');
 
@@ -455,7 +614,21 @@ const scheme = `<?xml version="1.0" encoding="UTF-8"?>
                BlueprintName = "HotelApp"
                ReferencedContainer = "container:HotelApp.xcodeproj">
             </BuildableReference>
-         </BuildActionEntry>
+         </BuildActionEntry>${archivosTests.length > 0 ? `
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "${ID_TARGET_TESTS}"
+               BuildableName = "HotelAppUITests.xctest"
+               BlueprintName = "HotelAppUITests"
+               ReferencedContainer = "container:HotelApp.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>` : ''}
       </BuildActionEntries>
    </BuildAction>
    <TestAction
@@ -463,7 +636,17 @@ const scheme = `<?xml version="1.0" encoding="UTF-8"?>
       selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
       selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
       shouldUseLaunchSchemeArgsEnv = "YES">
-      <Testables>
+      <Testables>${archivosTests.length > 0 ? `
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "${ID_TARGET_TESTS}"
+               BuildableName = "HotelAppUITests.xctest"
+               BlueprintName = "HotelAppUITests"
+               ReferencedContainer = "container:HotelApp.xcodeproj">
+            </BuildableReference>
+         </TestableReference>` : ''}
       </Testables>
    </TestAction>
    <LaunchAction

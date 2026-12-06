@@ -14,4 +14,11 @@ enum SesionEventos {
 
     /// El servidor rechazó el token: hay que borrarlo y volver al login.
     static let sesionExpirada = Notification.Name("pe.agrocorp.hotel.sesionExpirada")
+
+    /// La sesión local terminó (logout manual o token rechazado).
+    ///
+    /// Las pantallas UIKit no pueden observar `SesionStore` (que es
+    /// `@Observable` de SwiftUI), así que la raíz del storyboard escucha esta
+    /// notificación para volver al login.
+    static let sesionTerminada = Notification.Name("pe.agrocorp.hotel.sesionTerminada")
 }

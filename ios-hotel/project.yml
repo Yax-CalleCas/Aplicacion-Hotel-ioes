@@ -62,3 +62,22 @@ targets:
         product: FirebaseCrashlytics
       - package: Facebook
         product: FacebookLogin
+
+  # Prueba de humo del flujo Storyboard (login → panel). Se ejecuta con
+  # Product ▸ Test en Xcode o `xcodebuild test -scheme HotelApp`.
+  HotelAppUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: HotelAppUITests
+        excludes:
+          - "**/._*"
+          - "**/.DS_Store"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: pe.agrocorp.hotel.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+    dependencies:
+      - target: HotelApp

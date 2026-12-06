@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="nav-login">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+
+        <!-- Login -->
+        <scene sceneID="login-scene">
+            <objects>
+                <viewController storyboardIdentifier="login" id="login-vc" customClass="LoginViewController" customModule="Hotel" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="login-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" keyboardDismissMode="interactive" translatesAutoresizingMaskIntoConstraints="NO" id="login-scroll">
+                                <rect key="frame" x="0.0" y="59" width="393" height="759"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="14" translatesAutoresizingMaskIntoConstraints="NO" id="login-stack">
+                                        <rect key="frame" x="24" y="28" width="345" height="560"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="HOTEL PMS" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="login-marca">
+                                                <fontDescription key="fontDescription" type="system" weight="heavy" pointSize="13"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Bienvenido de nuevo" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="login-titulo">
+                                                <fontDescription key="fontDescription" type="system" weight="bold" pointSize="30"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="INICIA SESIÓN PARA CONTINUAR" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="login-subtitulo">
+                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="10"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="login-espacio">
+                                                <rect key="frame" x="0.0" y="0.0" width="345" height="8"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="8" id="login-espacio-h"/>
+                                                </constraints>
+                                            </view>
+                                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="none" placeholder="Correo o usuario" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="login-correo">
+                                                <rect key="frame" x="0.0" y="0.0" width="345" height="56"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="56" id="login-correo-h"/>
+                                                </constraints>
+                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                                <textInputTraits key="textInputTraits" autocapitalizationType="none" autocorrectionType="no" keyboardType="emailAddress" textContentType="username" returnKeyType="next"/>
+                                            </textField>
+                                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="none" placeholder="Contraseña" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="login-password">
+                                                <rect key="frame" x="0.0" y="0.0" width="345" height="56"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="56" id="login-password-h"/>
+                                                </constraints>
+                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                                <textInputTraits key="textInputTraits" autocapitalizationType="none" autocorrectionType="no" secureTextEntry="YES" textContentType="password" returnKeyType="go"/>
+                                            </textField>
+                                            <stackView opaque="NO" contentMode="scaleToFill" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="login-recordar-fila">
+                                                <rect key="frame" x="0.0" y="0.0" width="345" height="31"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Recordarme" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="login-recordar-label">
+                                                        <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="login-recordar-switch"/>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="login-recordar-flex"/>
+                                                </subviews>
+                                            </stackView>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="login-entrar">
+                                                <rect key="frame" x="0.0" y="0.0" width="345" height="58"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="58" id="login-entrar-h"/>
+                                                </constraints>
+                                                <state key="normal" title="Iniciar sesión"/>
+                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                            </button>
+                                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="login-actividad"/>
+                                            <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Error" textAlignment="left" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="login-error">
+                                                <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="login-crear">
+                                                <state key="normal" title="Crear cuenta"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                                <connections>
+                                                    <action selector="crearCuenta:" destination="login-vc" eventType="touchUpInside" id="login-a-crear"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="login-stack" firstAttribute="leading" secondItem="login-scroll" secondAttribute="leading" constant="24" id="login-c1"/>
+                                    <constraint firstAttribute="trailing" secondItem="login-stack" secondAttribute="trailing" constant="24" id="login-c2"/>
+                                    <constraint firstItem="login-stack" firstAttribute="top" secondItem="login-scroll" secondAttribute="top" constant="28" id="login-c3"/>
+                                    <constraint firstAttribute="bottom" secondItem="login-stack" secondAttribute="bottom" constant="30" id="login-c4"/>
+                                    <constraint firstItem="login-stack" firstAttribute="width" secondItem="login-scroll" secondAttribute="width" constant="-48" id="login-c5"/>
+                                </constraints>
+                            </scrollView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="login-safe"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="login-scroll" firstAttribute="top" secondItem="login-safe" secondAttribute="top" id="login-s1"/>
+                            <constraint firstItem="login-scroll" firstAttribute="leading" secondItem="login-safe" secondAttribute="leading" id="login-s2"/>
+                            <constraint firstItem="login-safe" firstAttribute="trailing" secondItem="login-scroll" secondAttribute="trailing" id="login-s3"/>
+                            <constraint firstItem="login-safe" firstAttribute="bottom" secondItem="login-scroll" secondAttribute="bottom" id="login-s4"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" id="login-navitem"/>
+                    <connections>
+                        <outlet property="actividad" destination="login-actividad" id="login-o-act"/>
+                        <outlet property="correoField" destination="login-correo" id="login-o-correo"/>
+                        <outlet property="crearCuentaButton" destination="login-crear" id="login-o-crear"/>
+                        <outlet property="entrarButton" destination="login-entrar" id="login-o-entrar"/>
+                        <outlet property="errorLabel" destination="login-error" id="login-o-error"/>
+                        <outlet property="passwordField" destination="login-password" id="login-o-pass"/>
+                        <outlet property="recordarmeSwitch" destination="login-recordar-switch" id="login-o-rec"/>
+                        <outlet property="subtituloLabel" destination="login-subtitulo" id="login-o-sub"/>
+                        <outlet property="tituloLabel" destination="login-titulo" id="login-o-tit"/>
+                        <segue destination="registro-vc" kind="show" identifier="IrARegistro" id="segue-registro"/>
+                        <segue destination="tabbar-vc" kind="presentation" identifier="IrAlPanel" modalPresentationStyle="fullScreen" id="segue-panel"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="login-fr" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="140" y="-560"/>
+        </scene>
+
+        <!-- Navegacion del login -->
+        <scene sceneID="nav-login-scene">
+            <objects>
+                <navigationController id="nav-login" sceneMemberID="viewController">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="nav-login-bar">
+                        <rect key="frame" x="0.0" y="59" width="393" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="login-vc" kind="relationship" relationship="rootViewController" id="nav-login-rel"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="nav-login-fr" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-560" y="-560"/>
+        </scene>
+
+        <!-- Registro -->
+        <scene sceneID="registro-scene">
+            <objects>
+                <viewController storyboardIdentifier="registro" id="registro-vc" customClass="RegistroViewController" customModule="Hotel" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="registro-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="registro-safe"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                    <navigationItem key="navigationItem" id="registro-navitem"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="registro-fr" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="140" y="180"/>
+        </scene>
+
+        <!-- Contenedor principal (pestanas) -->
+        <scene sceneID="tabbar-scene">
+            <objects>
+                <tabBarController storyboardIdentifier="tabbar-vc" id="tabbar-vc" customClass="PanelPrincipalController" customModule="Hotel" customModuleProvider="target" sceneMemberID="viewController">
+                    <tabBar key="tabBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="tabbar-bar">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="49"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </tabBar>
+                    <connections>
+                        <segue destination="nav-panel" kind="relationship" relationship="viewControllers" id="rel-panel"/>
+                        <segue destination="nav-reservas" kind="relationship" relationship="viewControllers" id="rel-reservas"/>
+                        <segue destination="nav-perfil" kind="relationship" relationship="viewControllers" id="rel-perfil"/>
+                    </connections>
+                </tabBarController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="tabbar-fr" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-560" y="180"/>
+        </scene>
+
+        <!-- Navegacion: Panel -->
+        <scene sceneID="nav-panel-scene">
+            <objects>
+                <navigationController id="nav-panel" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Panel" image="square.grid.2x2.fill" id="tab-panel"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="nav-panel-bar">
+                        <rect key="frame" x="0.0" y="59" width="393" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="modulo-panel" kind="relationship" relationship="rootViewController" id="rel-panel-root"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="nav-panel-fr" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="180" y="-40"/>
+        </scene>
+
+        <!-- Navegacion: Reservas -->
+        <scene sceneID="nav-reservas-scene">
+            <objects>
+                <navigationController id="nav-reservas" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Reservas" image="calendar" id="tab-reservas"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="nav-reservas-bar">
+                        <rect key="frame" x="0.0" y="59" width="393" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="modulo-misReservas" kind="relationship" relationship="rootViewController" id="rel-reservas-root"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="nav-reservas-fr" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="180" y="520"/>
+        </scene>
+
+        <!-- Navegacion: Perfil -->
+        <scene sceneID="nav-perfil-scene">
+            <objects>
+                <navigationController id="nav-perfil" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Perfil" image="person.crop.circle" id="tab-perfil"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="nav-perfil-bar">
+                        <rect key="frame" x="0.0" y="59" width="393" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="modulo-perfil" kind="relationship" relationship="rootViewController" id="rel-perfil-root"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="nav-perfil-fr" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="180" y="1080"/>
+        </scene>
+
+        <!-- Escenas de modulo: cada una es una pantalla (storyboardIdentifier = Modulo) -->
+        <scene sceneID="modulo-panel-scene">
+            <objects>
+                <viewController storyboardIdentifier="panel" id="modulo-panel" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" restorationIdentifier="panel" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="modulo-panel-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="modulo-panel-safe"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="modulo-panel-fr" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="950" y="-40"/>
+        </scene>
+        <scene sceneID="modulo-buscar-scene">
+            <objects>
+                <viewController storyboardIdentifier="buscar" id="modulo-buscar" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" restorationIdentifier="buscar" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="modulo-buscar-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="modulo-buscar-safe"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="modulo-buscar-fr" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="950" y="180"/>
+        </scene>
+        <scene sceneID="modulo-misReservas-scene">
+            <objects>
+                <viewController storyboardIdentifier="misReservas" id="modulo-misReservas" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" restorationIdentifier="misReservas" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="modulo-misReservas-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="modulo-misReservas-safe"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="modulo-misReservas-fr" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="950" y="520"/>
+        </scene>
+        <scene sceneID="modulo-perfil-scene">
+            <objects>
+                <viewController storyboardIdentifier="perfil" id="modulo-perfil" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" restorationIdentifier="perfil" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="modulo-perfil-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="modulo-perfil-safe"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="modulo-perfil-fr" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="950" y="1080"/>
+        </scene>
+        <scene sceneID="modulo-habitaciones-scene">
+            <objects>
+                <viewController storyboardIdentifier="habitaciones" id="modulo-habitaciones" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" restorationIdentifier="habitaciones" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="modulo-habitaciones-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="modulo-habitaciones-safe"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="modulo-habitaciones-fr" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="950" y="1410"/>
+        </scene>
+        <scene sceneID="modulo-tareas-scene">
+            <objects>
+                <viewController storyboardIdentifier="tareas" id="modulo-tareas" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" restorationIdentifier="tareas" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="modulo-tareas-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="modulo-tareas-safe"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="modulo-tareas-fr" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="950" y="1740"/>
+        </scene>
+        <scene sceneID="modulo-servicioHabitacion-scene">
+            <objects>
+                <viewController storyboardIdentifier="servicioHabitacion" id="modulo-servicioHabitacion" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" restorationIdentifier="servicioHabitacion" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="modulo-servicioHabitacion-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="modulo-servicioHabitacion-safe"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="modulo-servicioHabitacion-fr" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1700" y="180"/>
+        </scene>
+        <scene sceneID="modulo-misSolicitudes-scene">
+            <objects>
+                <viewController storyboardIdentifier="misSolicitudes" id="modulo-misSolicitudes" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" restorationIdentifier="misSolicitudes" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="modulo-misSolicitudes-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="modulo-misSolicitudes-safe"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="modulo-misSolicitudes-fr" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1700" y="520"/>
+        </scene>
+        <scene sceneID="modulo-reportes-scene">
+            <objects>
+                <viewController storyboardIdentifier="reportes" id="modulo-reportes" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" restorationIdentifier="reportes" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="modulo-reportes-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="modulo-reportes-safe"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="modulo-reportes-fr" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1700" y="860"/>
+        </scene>
+        <scene sceneID="modulo-pagos-scene">
+            <objects>
+                <viewController storyboardIdentifier="pagos" id="modulo-pagos" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" restorationIdentifier="pagos" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="modulo-pagos-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="modulo-pagos-safe"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="modulo-pagos-fr" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1700" y="1200"/>
+        </scene>
+        <scene sceneID="modulo-checkInQR-scene">
+            <objects>
+                <viewController storyboardIdentifier="checkInQR" id="modulo-checkInQR" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" restorationIdentifier="checkInQR" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="modulo-checkInQR-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="modulo-checkInQR-safe"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="modulo-checkInQR-fr" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1700" y="1540"/>
+        </scene>
+        <scene sceneID="modulo-solicitudes-scene">
+            <objects>
+                <viewController storyboardIdentifier="solicitudes" id="modulo-solicitudes" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" restorationIdentifier="solicitudes" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="modulo-solicitudes-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="modulo-solicitudes-safe"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="modulo-solicitudes-fr" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2400" y="180"/>
+        </scene>
+        <scene sceneID="modulo-notificaciones-scene">
+            <objects>
+                <viewController storyboardIdentifier="notificaciones" id="modulo-notificaciones" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" restorationIdentifier="notificaciones" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="modulo-notificaciones-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="modulo-notificaciones-safe"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="modulo-notificaciones-fr" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2400" y="520"/>
+        </scene>
+        <scene sceneID="modulo-sedes-scene">
+            <objects>
+                <viewController storyboardIdentifier="sedes" id="modulo-sedes" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" restorationIdentifier="sedes" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="modulo-sedes-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="modulo-sedes-safe"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="modulo-sedes-fr" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2400" y="860"/>
+        </scene>
+        <scene sceneID="modulo-usuarios-scene">
+            <objects>
+                <viewController storyboardIdentifier="usuarios" id="modulo-usuarios" customClass="ModuloViewController" customModule="Hotel" customModuleProvider="target" restorationIdentifier="usuarios" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="modulo-usuarios-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="modulo-usuarios-safe"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="modulo-usuarios-fr" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2400" y="1200"/>
+        </scene>
+
+    </scenes>
+    <resources>
+        <image name="calendar" catalog="system" width="128" height="123"/>
+        <image name="person.crop.circle" catalog="system" width="128" height="123"/>
+        <image name="square.grid.2x2.fill" catalog="system" width="128" height="111"/>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>
